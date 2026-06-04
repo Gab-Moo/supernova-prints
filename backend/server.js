@@ -1,3 +1,4 @@
+require('dotenv').config();
 console.clear();
 
 const express = require('express')
@@ -14,7 +15,7 @@ const app = express();
 app.use(cors())
 app.use(express.json())
 
-const urlDB = "mongodb://GabMoo:G4br13lm00@ac-ksthoc5-shard-00-00.kvtqf2y.mongodb.net:27017,ac-ksthoc5-shard-00-01.kvtqf2y.mongodb.net:27017,ac-ksthoc5-shard-00-02.kvtqf2y.mongodb.net:27017/supernova_db?ssl=true&replicaSet=atlas-mfcvm6-shard-0&authSource=admin&appName=ClusterSupernova"
+const urlDB = process.env.MONGODB_URL;
 
 mongoose.connect(urlDB)
     .then(() => console.log("Base de datos conectada exitosamente"))
