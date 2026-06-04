@@ -4,9 +4,9 @@ const multer = require('multer');
 
 // 1. Configura tus credenciales de Cloudinary
 cloudinary.config({
-    cloud_name: 'dx53hzqwa',
-    api_key: '414177513223333',
-    api_secret: '10ob4DjzfwHQSFDfK-mKjrw5oxs'
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET
 });
 
 // 2. Configuramos dónde y cómo se guardará la imagen
